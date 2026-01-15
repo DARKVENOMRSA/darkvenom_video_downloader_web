@@ -1,0 +1,6 @@
+body{background:#0f0f0f;color:#fff;font-family:sans-serif}
+.box{max-width:400px;margin:auto;padding:20px;text-align:center}
+input,button{width:100%;padding:12px;margin:5px;border-radius:6px}
+button{background:#ff2d55;color:white;border:none}
+video,audio{width:100%;margin-top:10px}
+a{color:#00ffcc}

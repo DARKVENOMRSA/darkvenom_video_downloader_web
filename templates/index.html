@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DARKVENOM VIDEO DOWNLOADER</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="box">
+    <h1>🔥 DARKVENOM VIDEO DOWNLOADER</h1>
+    <input id="url" placeholder="Paste TikTok link">
+    <button onclick="go('mp4')">⬇ MP4</button>
+    <button onclick="go('mp3')">🎵 MP3</button>
+    <p id="status"></p>
+    <div id="out"></div>
+  </div>
+
+<script>
+async function go(mode){
+  document.getElementById("status").innerText="Processing...";
+  const url=document.getElementById("url").value;
+  const r=await fetch("/extract",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({url,mode})
+  });
+  const d=await r.json();
+  if(d.error){document.getElementById("status").innerText=d.error;return;}
+  document.getElementById("status").innerText="Ready";
+  document.getElementById("out").innerHTML=
+    (mode=="mp3"
+    ? `<audio controls src="${d.audio}"></audio>`
+    : `<video controls src="${d.video}"></video>`)
+    + `<br><a href="${mode=="mp3"?d.audio:d.video}" download>Download</a>`;
+}
+</script>
+</body>
+</html>
